@@ -1,3 +1,4 @@
+import {drive} from './drive.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -219,6 +220,6 @@ const labs=[
 ['Physics playground','Advanced','Rapier rigid bodies and colliders drive Three.js meshes.','Add a restitution control and compare bounce heights.',physics],
 ['Shader laboratory','Advanced','GLSL vertex displacement and fragment colour calculations run on the GPU.','Change the frequency and colour formula.',shader],
 ['Cyber command centre','Advanced','A simulated network graph displays incident state. No real scanning occurs.','Add a second incident and a status legend.',network],
-['GSAP entrance','Foundation','GSAP interpolates CSS transforms and opacity.','Add a second card and stagger the entrances.',animation]];
+['GSAP entrance','Foundation','GSAP interpolates CSS transforms and opacity.','Add a second card and stagger the entrances.',animation],['Driving simulator','Advanced','Keyboard-controlled kinematic vehicle simulation with GLB import.','Investigate acceleration, steering and camera smoothing.',()=>world(ctx=>drive({...ctx,stage,controls,status:$('status')}))]];
 function select(i){cleanup();stage.replaceChildren();controls.replaceChildren();$('fps').textContent='';$('status').textContent='';const [name,level,explain,challenge,run]=labs[i];$('name').textContent=name;$('level').textContent=level;$('explain').textContent=explain;$('challenge').textContent=challenge;$('source').textContent=run.toString();document.querySelectorAll('#labs button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));cleanup=run()||(()=>{})}
 labs.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);$('labs').append(b)});select(0);
